@@ -23,6 +23,7 @@ include/rs3/
   gimbal_controller.h  짐벌 제어 클래스 (위치/속도/자세조회/GPS 지향)
 src/                   구현
 examples/point_to_gps.cpp  실행 예제
+examples/opencv/       OpenCV C++ 학습 예제 (별도 README 참고)
 tests/selftest.cpp     하드웨어 없이 도는 자체 테스트
 ```
 
@@ -32,6 +33,9 @@ tests/selftest.cpp     하드웨어 없이 도는 자체 테스트
 cmake -B build && cmake --build build
 ctest --test-dir build        # 하드웨어 불필요
 ```
+
+OpenCV(`libopencv-dev`)가 설치되어 있으면 [OpenCV 예제](examples/opencv/README.md)
+(`ocv_*` 타겟)도 함께 빌드됩니다. 없으면 자동으로 건너뜁니다.
 
 ## 하드웨어 연결
 

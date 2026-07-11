@@ -3,17 +3,36 @@
   "configurePresets": [
     {
       "name": "default",
-      "displayName": "Default (Linux/macOS)",
+      "displayName": "Default (Linux/macOS, system OpenCV)",
       "binaryDir": "${sourceDir}/build",
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" },
       "condition": { "type": "notEquals", "lhs": "${hostSystemName}", "rhs": "Windows" }
     },
     {
+      "name": "bundled",
+      "displayName": "Bundled OpenCV (Linux/macOS, no install needed)",
+      "binaryDir": "${sourceDir}/build-bundled",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "BUNDLED_OPENCV": "ON"
+      },
+      "condition": { "type": "notEquals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
       "name": "windows-vs2022",
-      "displayName": "Windows x64 (Visual Studio 2022)",
+      "displayName": "Windows x64 — bundled OpenCV (no install needed)",
       "generator": "Visual Studio 17 2022",
       "architecture": "x64",
       "binaryDir": "${sourceDir}/build",
+      "cacheVariables": { "BUNDLED_OPENCV": "ON" },
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "windows-system-opencv",
+      "displayName": "Windows x64 — preinstalled OpenCV (uses OPENCV_DIR)",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build-sys",
       "cacheVariables": { "OpenCV_DIR": "$env{OPENCV_DIR}" },
       "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
     }
@@ -22,6 +41,11 @@
     {
       "name": "default",
       "configurePreset": "default",
+      "condition": { "type": "notEquals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "bundled",
+      "configurePreset": "bundled",
       "condition": { "type": "notEquals", "lhs": "${hostSystemName}", "rhs": "Windows" }
     },
     {

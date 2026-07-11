@@ -60,7 +60,9 @@ if(BUNDLED_OPENCV)
     set(OpenCV_LIBS opencv_core opencv_imgproc opencv_imgcodecs opencv_videoio
                     opencv_highgui opencv_objdetect opencv_features2d opencv_video)
     # In-tree OpenCV has no aggregated include dir; collect the module ones.
-    set(OpenCV_INCLUDE_DIRS ${opencv_SOURCE_DIR}/include ${opencv_BINARY_DIR})
+    # opencv_modules.hpp / cvconfig.h are generated under the top-level build dir.
+    set(OpenCV_INCLUDE_DIRS ${opencv_SOURCE_DIR}/include
+                            ${opencv_BINARY_DIR} ${CMAKE_BINARY_DIR})
     foreach(m ${OCV_MODULES})
         list(APPEND OpenCV_INCLUDE_DIRS ${opencv_SOURCE_DIR}/modules/${m}/include)
     endforeach()

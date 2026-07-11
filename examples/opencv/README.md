@@ -38,6 +38,30 @@ IMG=examples/opencv/data/lena.jpg
 결과물은 `build/output/`에 PNG(및 06번은 AVI 동영상)로 저장됩니다.
 `data/lena.jpg`는 OpenCV 공식 샘플 이미지입니다. 다른 사진을 넣어도 됩니다.
 
+## (선택) OpenCV를 풀소스로 직접 빌드해서 쓰기
+
+apt 패키지(4.6) 대신 최신 소스를 직접 빌드해 링크할 수도 있습니다:
+
+```bash
+git clone --depth 1 https://github.com/opencv/opencv.git ~/opencv
+cmake -S ~/opencv -B ~/opencv/build -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_INSTALL_PREFIX=~/opencv/install \
+  -DBUILD_LIST=core,imgproc,imgcodecs,videoio,highgui,objdetect,features2d,calib3d,flann,video,photo \
+  -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF
+cmake --build ~/opencv/build -j$(nproc) && cmake --install ~/opencv/build
+
+# 이 프로젝트를 직접 빌드한 OpenCV로 링크
+cmake -B build-latest -DOpenCV_DIR=~/opencv/install/lib/cmake/opencv4
+cmake --build build-latest -j$(nproc)
+LD_LIBRARY_PATH=~/opencv/install/lib ./build-latest/ocv_01_basics .
+```
+
+- `BUILD_LIST`로 필요한 모듈만 고르면 4코어 기준 20분 내로 끝납니다
+  (전부 빌드하면 1시간+). 이때 일부 모듈이 빠지면 공식 샘플
+  (`-DBUILD_EXAMPLES=ON`)은 의존성이 없는 것만 빌드됩니다.
+- cascade 파일은 `~/opencv/install/share/opencv4/haarcascades`에 설치되므로
+  04번 예제에 세 번째 인자로 넘겨주세요.
+
 ## Windows — Visual Studio에서 실행하기
 
 POSIX 의존 코드(SocketCAN)는 Linux에서만 빌드되도록 분리되어 있어서,

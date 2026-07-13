@@ -20,6 +20,7 @@ cmake -B build && cmake --build build # OpenCV가 있으면 ocv_* 타겟이 자�
 | `ocv_04_face_detect` | 얼굴·눈 검출 | `CascadeClassifier`, `detectMultiScale` |
 | `ocv_05_features` | 특징점 검출·매칭 (회전/축소에도 대응) | `ORB`, `BFMatcher`, `drawMatches` |
 | `ocv_06_video` | 동영상 쓰기/읽기 + 색상 기반 물체 추적 | `VideoWriter`, `VideoCapture`, `inRange`, `moments` |
+| `ocv_07_generalized_hough` | 일반화 허프 변환(GHT)으로 임의 모양 검출 | `GeneralizedHoughBallard`(위치), `GeneralizedHoughGuil`(위치+회전+크기) |
 
 ## 실행
 
@@ -33,7 +34,21 @@ IMG=examples/opencv/data/lena.jpg
 ./build/ocv_04_face_detect    $IMG build/output   # cascade: /usr/share/opencv4/haarcascades
 ./build/ocv_05_features       $IMG build/output
 ./build/ocv_06_video build/output
+./build/ocv_07_generalized_hough build/output     # 입력 이미지 불필요 (합성 장면 생성)
 ```
+
+### 07번 — 일반화 허프 변환(GHT)
+
+직선/원만 찾는 기본 허프 변환과 달리, GHT는 **템플릿으로 준 임의의 모양**을
+장면에서 찾습니다. 화살표 템플릿 하나로 위치·회전·크기가 제각각인 화살표 4개를
+심어둔 합성 장면에서:
+
+- **Ballard** — 위치만 검출(회전·크기 고정). 템플릿과 완전히 같은 1개만 찾음.
+- **Guil** — 위치+회전+크기까지 검출. 4개를 모두 찾고 각각의 각도·배율을 복원.
+
+결과 `07_detections.png`에서 파란 화살표(Guil이 복원한 모양)가 원본 위에 겹칩니다.
+GHT는 파라미터에 민감합니다 — 작은 모양은 투표 수가 적어 `*Thresh` 값을 낮춰야
+잡히고, 너무 낮추면 오검출이 늘어납니다. 코드 주석에 각 파라미터의 역할을 적어뒀습니다.
 
 결과물은 `build/output/`에 PNG(및 06번은 AVI 동영상)로 저장됩니다.
 `data/lena.jpg`는 OpenCV 공식 샘플 이미지입니다. 다른 사진을 넣어도 됩니다.

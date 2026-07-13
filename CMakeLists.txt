@@ -72,7 +72,8 @@ endif()
 if(OpenCV_FOUND)
     message(STATUS "OpenCV ${OpenCV_VERSION} found — building examples/opencv")
     foreach(name 01_basics 02_transform 03_edges_contours
-                 04_face_detect 05_features 06_video)
+                 04_face_detect 05_features 06_video
+                 07_generalized_hough)
         add_executable(ocv_${name} examples/opencv/${name}.cpp)
         target_link_libraries(ocv_${name} PRIVATE ${OpenCV_LIBS})
         target_include_directories(ocv_${name} PRIVATE ${OpenCV_INCLUDE_DIRS})
